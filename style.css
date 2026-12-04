@@ -1,0 +1,570 @@
+/* ==============================
+   GLOBAL SETTINGS
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: #bfbfbf;
+  color: #222;
+  line-height: 1.6;
+}
+
+#wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+header {
+  background-color: #252525;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4%;
+}
+
+#logo {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+}
+
+#logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+header a {
+  color: #f2f2f2;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+header a:hover {
+  background: #444;
+  color: #7cdb75;
+}
+
+header a.active {
+  background: #218838;
+  color: white;
+}
+
+#ikonice {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: white;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.ikonica {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#naslov {
+  background: linear-gradient(135deg, #292929, #555);
+  color: white;
+  min-height: 330px;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.naslovi {
+  width: 100%;
+}
+
+.naslovi h1 {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.naslovi p {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: #a5e6a0;
+}
+
+#gume {
+  max-width: 1200px;
+  width: 90%;
+  margin: 50px auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.guma {
+  background: #303030;
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.guma:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.guma a {
+  color: #a5e6a0;
+  text-decoration: none;
+}
+
+.guma img {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: 150px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+}
+
+.guma button,
+.right button {
+  background: #218838;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.guma button:hover,
+.right button:hover {
+  background: #176b2b;
+  transform: scale(1.05);
+}
+
+/* ==============================
+   CONTACT SECTION
+============================== */
+
+#contact {
+  width: 90%;
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 30px 0;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+#left,
+#right {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  float: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#forma {
+  width: 100%;
+  max-width: 500px;
+}
+
+form {
+  width: 100%;
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+form h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #252525;
+}
+
+form label {
+  display: inline-block;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+form div {
+  width: 100%;
+  margin: 10px 0;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select,
+form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #218838;
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+form input[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+
+  background: #218838;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+form input[type="submit"]:hover {
+  background: #176b2b;
+}
+
+#right iframe {
+  width: 100%;
+  max-width: 500px;
+  height: 450px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+#about {
+  width: 90%;
+  max-width: 1200px;
+  margin: 80px auto;
+}
+
+.text {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.naslov1 h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 15px;
+}
+
+.naslov1 p {
+  font-size: 17px;
+  max-width: 750px;
+  margin: 15px auto;
+}
+
+.services1 {
+  color: #444;
+}
+
+#galerija {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#galerija img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+#galerija img:hover {
+  transform: scale(1.03);
+}
+
+#autor {
+  width: 90%;
+  max-width: 1000px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.textic {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.textic h2 {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.7;
+  max-width: 850px;
+}
+
+.mojaslika {
+  width: 220px;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.mojaslika img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #218838;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+footer {
+  width: 100%;
+  background: #252525;
+  color: white;
+  padding: 40px 5% 20px;
+  text-align: center;
+}
+
+footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+footer .container > div {
+  flex: 1;
+  min-width: 180px;
+}
+
+footer h4 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #a5e6a0;
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer ul li {
+  margin: 8px 0;
+}
+
+footer ul li a {
+  color: white;
+  font-size: 22px;
+  transition: 0.3s ease;
+}
+
+footer ul li a:hover {
+  color: #a5e6a0;
+}
+
+#ikonicefooter ul {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+footer .copyright {
+  margin-top: 35px;
+  padding-top: 15px;
+  border-top: 1px solid #555;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+@media screen and (max-width: 1000px) {
+  header {
+    background-color: #252525;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4%;
+  }
+
+  header nav {
+    order: 3;
+    width: 100%;
+  }
+
+  #ikonice {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #gume {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #contact {
+    grid-template-columns: 1fr;
+  }
+
+  #right iframe {
+    max-width: 600px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  header {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  #logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  header nav {
+    gap: 3px;
+  }
+
+  header a {
+    font-size: 13px;
+    padding: 8px 9px;
+  }
+
+  #ikonice {
+    width: 100%;
+    font-size: 11px;
+    justify-content: center;
+  }
+
+  #naslov {
+    min-height: 260px;
+  }
+
+  #gume {
+    width: 90%;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 30px auto;
+  }
+
+  #contact {
+    width: 90%;
+    gap: 30px;
+    margin: 30px auto;
+  }
+
+  form {
+    padding: 22px;
+  }
+
+  #right iframe {
+    height: 320px;
+  }
+
+  #about {
+    margin: 50px auto;
+  }
+
+  #galerija {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #galerija img {
+    height: 250px;
+  }
+
+  #autor {
+    margin: 50px auto;
+  }
+
+  .textic {
+    margin: 25px 0;
+  }
+
+  .mojaslika {
+    width: 180px;
+  }
+
+  footer .container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  footer .container > div {
+    width: 100%;
+  }
+
+  footer {
+    padding: 35px 20px 20px;
+  }
+}
